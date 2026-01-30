@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Dreams Bakery 🧁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+            color: #1565c0;
+        }
+        
+        header {
+            background: #1976d2;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(25, 118, 210, 0.1);
+        }
+        
+        .section h2 {
+            color: #1976d2;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .menu-item {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e3f2fd;
+            transition: transform 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: #1976d2;
+        }
+        
+        .emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .item-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1565c0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-price {
+            color: #1976d2;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            background: #1976d2;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧁 Sweet Dreams Bakery 🍰</h1>
+        <p>Where every bite is a sweet dream! ✨</p>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>🍰 Our Delicious Cakes 🎂</h2>
+            <div class="menu-grid">
+                {% for cake in cakes %}
+                <div class="menu-item" onclick="window.location.href='/product/{{ cake.id }}'" style="cursor: pointer;">
+                    <div class="emoji">{{ cake.emoji }}</div>
+                    <div class="item-name">{{ cake.name }}</div>
+                    <div class="item-price">{{ cake.price }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🥐 Fresh Pastries 🥧</h2>
+            <div class="menu-grid">
+                {% for pastry in pastries %}
+                <div class="menu-item" onclick="window.location.href='/product/{{ pastry.id }}'" style="cursor: pointer;">
+                    <div class="emoji">{{ pastry.emoji }}</div>
+                    <div class="item-name">{{ pastry.name }}</div>
+                    <div class="item-price">{{ pastry.price }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📍 Visit Us Today! 💙</h2>
+            <p style="text-align: center; font-size: 1.2rem; line-height: 1.6;">
+                🕒 Open Daily: 7:00 AM - 8:00 PM<br>
+                📞 Call us: (555) 123-CAKE<br>
+                📧 Email: hello@sweetdreamsbakery.com
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>🧁 Sweet Dreams Bakery - Made with love and lots of sugar! 💙</p>
+        <p>© 2024 Sweet Dreams Bakery. All rights reserved. ✨</p>
+    </footer>
+</body>
+</html>
